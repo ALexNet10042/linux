@@ -1,0 +1,40 @@
+# 智能备份与版本管理文件系统 - 示例配置文件
+
+storage:
+  root_dir: "/data/sbvfs_root"           # 文件系统根目录
+  backup_dir: "/data/sbvfs_backup"       # 备份存储目录
+  block_store_dir: "/data/sbvfs_blocks"  # 数据块存储目录
+  block_size: 4096                       # 数据块大小（字节）
+  max_cache_size: 1073741824             # 最大缓存大小（字节，1GB）
+
+version:
+  default_policy: "time_based"           # 默认备份策略
+  default_max_versions: 20               # 默认最大版本数
+  time_interval: 1800                    # 时间间隔（秒，30分钟）
+  min_size_change: 1024                  # 最小大小变化（字节）
+
+optimization:
+  enable_compression: true               # 启用压缩
+  compression_algorithm: "zlib"          # 压缩算法
+  enable_deduplication: true             # 启用去重
+  enable_integrity_check: true           # 启用完整性检查
+  check_interval: 3600                   # 检查间隔（秒，1小时）
+
+system:
+  debug: false                           # 调试模式
+  log_level: "INFO"                      # 日志级别
+  log_file: "/var/log/sbvfs.log"         # 日志文件路径
+  daemonize: true                        # 后台运行
+
+fuse:
+  allow_other: false                     # 允许其他用户访问
+  allow_root: false                      # 允许root用户访问
+  default_permissions: true              # 使用默认权限检查
+  auto_unmount: true                     # 自动卸载
+  nonempty: true                         # 允许非空挂载点
+
+communication:
+  socket_path: "/tmp/sbvfs.sock"         # Unix socket路径
+  rpc_port: 9090                         # RPC端口（如果启用TCP）
+  use_tcp: false                         # 使用TCP socket
+  timeout: 30                            # 超时时间（秒）
